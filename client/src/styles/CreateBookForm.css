@@ -1,0 +1,20 @@
+.newBookName, .newBookContent {
+    width: 80% !important;
+    margin-bottom: 10px !important;
+}
+
+.formContainer {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    margin-top: -25px;
+}
+
+.formContainer form {
+    width: 100% !important;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+}

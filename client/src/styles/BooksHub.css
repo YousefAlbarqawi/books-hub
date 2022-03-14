@@ -1,0 +1,6 @@
+.booksContainer {
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    justify-content: space-around;
+    width: 100%;
+}

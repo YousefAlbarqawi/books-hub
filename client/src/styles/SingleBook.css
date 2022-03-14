@@ -1,0 +1,31 @@
+.SingleBook-img {
+    width: 200px;
+    border-radius: 10px;
+    transition: 0.2s ease-in;
+}
+
+.SingleBook-h3 {
+    text-align: center;
+}
+
+.SingleBook-link {
+    text-decoration: none;
+    color: black;
+}
+
+.SingleBook-icons-container {
+    display: flex;
+    justify-content: space-around;
+}
+
+.SingleBook-icon {
+    transition: 0.2s ease-in-out !important;
+}
+
+.SingleBook-icon:hover {
+    transform: translateY(-1px) scale(1.1);
+}
+
+.SingleBook-icon-margin {
+    margin-left: 15px !important;
+}

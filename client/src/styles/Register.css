@@ -1,0 +1,243 @@
+html {
+    height: 100%;
+}
+
+
+
+#contact {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    
+  }
+  
+  .contact-box {
+    width: 80%;
+    margin: -70px 0px;
+    height: 100%;
+    display: flex;
+    flex-wrap: wrap;
+  }
+  
+  .contact-links, .contact-form-wrapper {
+    width: 50%;
+    padding: 8% 5% 10% 5%;
+    transform: translateY(-12%);
+    text-align: center;
+  }
+  
+  .contact-links {
+    background-color: #fff9e3;
+    background:
+      radial-gradient(
+        circle at 55% 92%, #141414 0 12%, transparent 12.2%
+      ), 
+      radial-gradient(
+        circle at 94% 72%, #2b2b2b 0 10%, transparent 10.2%
+      ), 
+      radial-gradient(
+        circle at 20% max(78%, 350px), #1d1c1c 0 7%, transparent 7.2%
+      ), 
+      radial-gradient(
+        circle at 0% 0%, #363636 0 40%, transparent 40.2%
+      ), 
+      #0a0a0a;
+    border-radius: 10px 0 0 10px;
+  }
+  
+  .contact-form-wrapper {
+    background-color: #ffffff9d;
+    background-color: rgba(253, 253, 253, 0.884);
+    border-radius: 0 10px 10px 0;
+    box-shadow: 2px 2px 20px black;
+  }
+    
+  
+  
+  h2 {
+    font-family: 'Arimo', sans-serif;
+    color: #fff;
+    font-size: clamp(30px, 6vw, 60px);
+    letter-spacing: 2px;
+    text-align: center;
+    transform: scale(.95, 1);
+  }
+  
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding-top: 50px;
+    visibility: hidden;
+  }
+  
+  .link {
+    margin: 10px;
+    cursor: pointer;
+  }
+  
+ #img {
+    width: 45px;
+    height: 45px;
+    filter: 
+      hue-rotate(220deg)
+      drop-shadow(2px 4px 4px #0006);
+    transition: 0.2s;
+    user-select: none;
+  }
+  
+  #img:hover {
+    transform: scale(1.1, 1.1);
+  }
+  
+  #img:active {
+    transform: scale(1.1, 1.1);
+    filter: 
+      hue-rotate(220deg)
+      drop-shadow(2px 4px 4px #222)
+      sepia(0.3);
+  }
+  
+  .form-item {
+    position: relative;
+  }
+  
+  label, #input, textarea {
+    font-family: 'Poppins', sans-serif;
+  }
+  
+  label {
+    position: absolute;
+    top: 10px;
+    left: 2%;
+    color: #999;
+    font-size: clamp(14px, 1.5vw, 18px);
+    pointer-events: none;
+    user-select: none;
+  }
+  
+  #input, textarea {
+    width: 100%;
+    outline: 0;
+    border: 1px solid rgb(88, 88, 88);
+    border-radius: 4px;
+    margin-bottom: 20px;
+    padding: 12px;
+    font-size: clamp(15px, 1.5vw, 18px);
+  }
+  
+  #input:focus+label, 
+  #input:valid+label, 
+  textarea:focus+label, 
+  textarea:valid+label {
+    font-size: clamp(13px, 1.3vw, 16px);
+    color: #777;
+    top: -20px;
+    transition: all .225s ease;
+  }
+  
+  .submit-btn {
+    background-color: #636363;
+    filter: drop-shadow(2px 2px 3px #0003);
+    color: #fff;
+    font-family: "Poppins",sans-serif;
+    font-size: clamp(16px, 1.6vw, 18px);
+    display: block;
+    padding: 12px 20px;
+    margin: 2px auto;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    user-select: none;
+    transition: 0.2s;
+  }
+  
+  .submit-btn:hover {
+    transform: scale(1.1, 1.1);
+  }
+  
+  .submit-btn:active {
+    transform: scale(1.1, 1.1);
+    filter: sepia(0.5);
+  }
+  
+  @media only screen and (max-width: 400px) {
+    h2 {
+      font-size: clamp(30px, 12vw, 60px);
+    }
+    
+    .links {
+      padding-top: 30px;
+      color: rgb(254, 215, 255);
+    }
+    
+    #img {
+      width: 38px;
+      height: 38px;
+    }
+  }
+  
+  @media (max-height: 1366px) {
+    #contact {
+      margin-top: 120px;
+    }
+  }
+  
+  @media only screen and (max-width: 800px) {
+    #contact {
+      margin-top: 65px;
+      width: 100%;
+    }
+    .contact-links, .contact-form-wrapper {
+      width: 100%;
+      transform: translate(-0%, -10%);
+    }
+    h2 {
+      font-size: clamp(40px, 10vw, 60px);
+    }
+    #img {
+        height: 1px;
+    }
+    .contact-links {
+      height: 200px;
+      border-bottom-left-radius: 0px;
+      border-bottom-right-radius: 0px;
+  }
+  .contact-form-wrapper {
+    border-top-left-radius: 0px;
+    border-top-right-radius: 0px;
+    transform: translateX(-0%) translateY(-5.1%);
+  }
+  }  
+  
+
+  
+  @media only screen and (max-width: 411px) {
+    .contact-box {
+      width: 95%;
+      margin: 8% 5%;
+      height: 100%;
+    }
+    .contact-links, .contact-form-wrapper {
+        width: 74%;
+        transform: translate(15%, -15%);
+        
+      }
+      
+  }
+
+  @media only screen and (max-width: 320px) {
+    .contact-links, .contact-form-wrapper {
+      width: 74%;
+      transform: translate(15%, -25%);
+      
+    }
+  }
+
+  @media only screen and (min-height:1365px) {
+    .contact-links, .contact-form-wrapper {
+      height: 50%;
+      transform: translateY(25%);
+    }
+  }

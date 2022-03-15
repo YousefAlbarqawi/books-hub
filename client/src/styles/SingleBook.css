@@ -29,3 +29,13 @@
 .SingleBook-icon-margin {
     margin-left: 15px !important;
 }
+
+@media (max-width: 632px) {
+    .SingleBook-img {
+        width: 170px;
+    }
+    .SingleBook-h3 {
+        font-size: 16px;
+        font-weight: 900;
+    }
+}

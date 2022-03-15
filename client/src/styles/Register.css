@@ -189,21 +189,26 @@ html {
       margin-top: 65px;
       width: 100%;
     }
+
     .contact-links, .contact-form-wrapper {
       width: 100%;
-      transform: translate(-0%, -10%);
+      transform: translate(-0%, -7%);
     }
+
     h2 {
       font-size: clamp(40px, 10vw, 60px);
     }
+
     #img {
         height: 1px;
     }
+
     .contact-links {
       height: 200px;
       border-bottom-left-radius: 0px;
       border-bottom-right-radius: 0px;
   }
+  
   .contact-form-wrapper {
     border-top-left-radius: 0px;
     border-top-right-radius: 0px;
@@ -212,26 +217,18 @@ html {
   }  
   
 
-  
   @media only screen and (max-width: 411px) {
     .contact-box {
-      width: 95%;
-      margin: 8% 5%;
-      height: 100%;
+      width: 90%;
     }
-    .contact-links, .contact-form-wrapper {
-        width: 74%;
-        transform: translate(15%, -15%);
-        
-      }
+    
       
   }
+ 
 
   @media only screen and (max-width: 320px) {
-    .contact-links, .contact-form-wrapper {
-      width: 74%;
-      transform: translate(15%, -25%);
-      
+    .contact-box {
+      width: 95%;
     }
   }
 

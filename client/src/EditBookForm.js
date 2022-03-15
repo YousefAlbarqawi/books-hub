@@ -2,16 +2,12 @@ import React, {useState, useEffect} from 'react'
 import "./styles/CreateBookForm.css"
 import Box from '@mui/material/Box';
 import TextField from '@mui/material/TextField';
-import Button from '@mui/material/Button';
 import { useLocation, useParams } from "react-router-dom";
 
 export default function EditBookForm() {
   const [bookName, setBookName] = useState();
   const [bookContent, setBookContent] = useState();
-  const handleUpdate = () => {
-    const form = document.getElementById("form");
-    form.submit();
-  }
+  
   const query = new URLSearchParams(useLocation().search);
   let { id } = useParams();
   useEffect(() => {
@@ -44,7 +40,7 @@ export default function EditBookForm() {
                       defaultValue={bookContent}
                       required
                   />
-                  <Button variant="contained" color="success" onClick={handleUpdate}>Update</Button>
+                  <button className='succes-button'>Update</button>
               </form>
             </Box>
       </div>

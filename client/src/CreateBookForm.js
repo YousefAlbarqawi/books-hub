@@ -2,13 +2,8 @@ import React from 'react'
 import "./styles/CreateBookForm.css"
 import Box from '@mui/material/Box';
 import TextField from '@mui/material/TextField';
-import Button from '@mui/material/Button';
 
 export default function CreateBookForm() {
-  const handleSubmit = () => {
-    const form = document.getElementById("form")
-    form.submit()
-  }
     return (
       <div className='CreateBookForm'>
             <Box
@@ -21,7 +16,7 @@ export default function CreateBookForm() {
                 className='formContainer'
             >
               <form action='/api/book/new' method="post" id="form">
-                <TextField id="outlined-basic" label="Your book name:" variant="outlined" className='newBookName' name="bookName" required/>
+                <TextField id="outlined-basic" label="Your book name:" variant="outlined" className='newBookName' name="bookName" inputProps={{ maxLength: 20 }} required/>
                   <TextField
                       id="outlined-multiline-static"
                       label="Enter your book content"
@@ -31,7 +26,7 @@ export default function CreateBookForm() {
                       name="bookContent"
                       required
                   />
-                  <Button variant="contained" color="success" onClick={handleSubmit}>Submit</Button>
+                  <button className='succes-button'>Submit</button>
               </form>
             </Box>
       </div>

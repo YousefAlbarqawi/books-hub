@@ -19,12 +19,12 @@ html {
 }
 
 .Functional-button {
-  transition: 0.2s ease-in-out;
+  transition: 0.2s ease-in-out !important;
 }
 
 .Functional-button:hover {
   transform: translateY(2px);
-  background-color: #b83720;
+  background-color: rgba(41, 41, 41, 0.753)
 }
 
 .ghost {
@@ -70,8 +70,8 @@ html {
 
 .Login button {
 	border-radius: 20px;
-	border: 1px solid #FF4B2B;
-	background-color: #FF4B2B;
+	border: 1px solid #474747;
+	background-color: #3a3a3a;
 	color: #FFFFFF;
 	font-size: 12px;
 	font-weight: bold;
@@ -184,9 +184,9 @@ html {
 }
 
 .Login-overlay {
-	background: #FF416C;
-	background: -webkit-linear-gradient(to right, #FF4B2B, #FF416C);
-	background: linear-gradient(to right, #FF4B2B, #FF416C);
+	background: #50484a;
+	background: -webkit-linear-gradient(to right, #383838, #302a2a);
+	background: linear-gradient(to right, #575757, #242222);
 	background-repeat: no-repeat;
 	background-size: cover;
 	background-position: 0 0;

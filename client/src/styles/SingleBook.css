@@ -83,3 +83,23 @@
         font-weight: 900;
     }
 }
+
+@media (max-width: 424px) {
+    .SingleBook-img {
+        width: 130px;
+    }
+    .SingleBook-h3 {
+        font-size: 15px;
+        font-weight: 900;
+    }
+}
+
+@media (max-width: 327px) {
+    .SingleBook-img {
+        width: 110px;
+    }
+    .SingleBook-h3 {
+        font-size: 14px;
+        font-weight: 900;
+    }
+}

@@ -1,12 +1,47 @@
-import React, { useEffect } from 'react'
-import { Navigate } from 'react-router-dom'
+import React, { useState } from 'react'
+import Box from '@mui/material/Box';
+import Typography from '@mui/material/Typography';
+import Modal from '@mui/material/Modal';
+import Button from "@mui/material/Button"
+
+const style = {
+  position: 'absolute',
+  top: '50%',
+  left: '50%',
+  transform: 'translate(-50%, -50%)',
+  width: 400,
+  bgcolor: 'background.paper',
+  height: 100,
+  boxShadow: 24,
+  borderRadius: "5px",
+  p: 4,
+};
 
 export default function LogOut(props) {
-    useEffect(() => {
-      props.handleOpenEvent("succesfuly logged out")
-      window.location.reload()
-    }) 
+  const [open, setOpen] = useState(true);
+  const handleClose = () => { setOpen(false); window.history.back()};
+    const confirmLogout = () => {
+        props.handleOpenEvent("succesfuly logged out")
+        window.location.reload()
+        window.location.href = "/"
+    }
     return (
-      <Navigate replace to="/api/logout"/>
+      <div>
+        <Modal
+        open={open}
+        onClose={handleClose}
+        aria-labelledby="modal-modal-title"
+        aria-describedby="modal-modal-description"
+      >
+        <Box sx={style}>
+          <Typography id="modal-modal-title" variant="h6" component="h2" style={{color: "black"}}>
+            are you sure?
+            <Button variant="contained" color="error" className='SingleBook-icon SingleBook-icon-margin' onClick={handleClose}>No </Button>
+            <Button variant="contained" color="primary" className='SingleBook-icon SingleBook-icon-margin' onClick={confirmLogout}>Yes</Button>
+          </Typography>
+        </Box>
+      </Modal>
+      </div>
     )
 }
+

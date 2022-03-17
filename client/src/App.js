@@ -83,7 +83,7 @@ function App() {
       <Routes>
         <Route exact path="/" element={<BooksHub books={books} handleOpenEventSucces={handleOpenEventSucces}/>} />
         <Route exact path="/register" element={<Register handleOpenEvent={handleOpenEventSucces}/>} />
-        <Route exact path="/login" element={<Login handleOpenEventSucces={handleOpenEventSucces} handleOpenEventError={handleOpenEventError} />} />
+        <Route exact path="/login" element={<Login handleOpenEventSucces={handleOpenEventSucces} handleOpenEventError={handleOpenEventError} user={userInfo}/>} />
         <Route exact path="/logout" element={isLoggedIn ? <LogOut handleOpenEvent={handleOpenEventSucces}/> : <Navigate replace to="/login"/>} />
         <Route exact path="/book/new" element={isLoggedIn ? <CreateBookForm /> : <Navigate replace to="/login"/>} />
         <Route exact path='/book/fav' element={isLoggedIn ? <FavBooks /> : <Navigate replace to="/login"/>}/>

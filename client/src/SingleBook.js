@@ -51,10 +51,15 @@ export default function SingleBook(props) {
       <div className='SingleBook'>
         {url && <Navigate replace to={url}/>}
         <Link to={`/book/${props.id}`} className='SingleBook-link'>
-          <div className='SingleBook-image-container'>
+          {props.addToFavOption ? 
+            <div className='SingleBook-image-container'>
+              <img src={bookIMG} className="SingleBook-img" alt="book cover"/>
+              <div className='SingleBook-addToFav'><Bookmark onClick={handleAddToFav} className='SingleBook-bookmark'/></div>
+            </div>
+          :
             <img src={bookIMG} className="SingleBook-img" alt="book cover"/>
-            <div className='SingleBook-addToFav'><Bookmark onClick={handleAddToFav} className='SingleBook-bookmark'/></div>
-          </div>
+          }
+          
           <h3 className='SingleBook-h3'>{props.bookName} {props.showAuth && <span style={{color: "rgb(88, 88, 88)", display: "block"}}>-By {props.authName}</span>}</h3>
           {props.removeAble && 
             <div className='SingleBook-icons-container'>

@@ -1,13 +1,8 @@
-import React, {useEffect} from 'react'
+import React from 'react'
 import "./styles/Register.Login.css"
 
 
 export default function Login(props) {
-  useEffect(() => {
-    if(window.localStorage.getItem("failed")) {
-      props.handleOpenEventError("something went wrong please try again")
-    }
-  })
   const handleClick = () => {
     window.location.href = "/register"
   }

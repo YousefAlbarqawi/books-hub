@@ -25,7 +25,7 @@ passport.use(new LocalStrategy(User.authenticate()))
 passport.serializeUser(User.serializeUser());
 passport.deserializeUser(User.deserializeUser());
 
-const isLoggedIn = (req, res, next) => {
+const isLoggedIn = async (req, res, next) => {
     if(req.isAuthenticated()) {
         next()
     } else {
@@ -57,7 +57,6 @@ app.get("/api/book/delete/:id",isLoggedIn, catchAsync(async (req, res, next) => 
 app.get("/api/book/edit/:id", isLoggedIn, catchAsync(async (req, res, next) => {
     const {id} = req.params
     const book = await Book.findById(id)
-    console.log("hello")
     res.json({url: `/book/edit/${book._id}?bookName=${book.bookName}&bookContent=${book.bookContent}`})
 }))
 
@@ -68,12 +67,19 @@ app.post("/api/book/edit/:id", isLoggedIn, catchAsync(async (req, res, next) => 
     res.redirect('/')
 }))
 
-app.get("/api/book/addToFav/:id", catchAsync( async (req, res, next) => {
+app.get("/api/book/addToFav/:id", isLoggedIn, catchAsync( async (req, res, next) => {
     const { id } = req.params
     const book = await Book.findById(id)
-    req.user.favBooks.push(book)
-    await req.user.save()
-    res.redirect("/")
+    const populatedBooks = await req.user.populate("favBooks")
+    populatedBooks.favBooks.map(async (b) => {
+        if(book.bookName === b.bookName) {
+            res.redirect("/")
+        } else {
+            req.user.favBooks.push(book)
+            await req.user.save()
+            res.redirect("/")
+        }
+    })
 }))
 
 app.get("/api/book/:id", catchAsync(async (req, res, next) => {
@@ -84,7 +90,6 @@ app.get("/api/book/:id", catchAsync(async (req, res, next) => {
 
 app.get("/api/books/fav", catchAsync(async (req, res, next) => {
     const favBooks = await req.user.populate("favBooks")
-    console.log(favBooks.favBooks)
     res.json({books: favBooks.favBooks})
 }))
 

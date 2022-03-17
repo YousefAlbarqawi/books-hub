@@ -9,6 +9,7 @@ import Typography from '@mui/material/Typography';
 import Modal from '@mui/material/Modal';
 import axios from "axios"
 import {Navigate} from "react-router-dom"
+import Bookmark from "@mui/icons-material/Bookmark"
 import "./styles/SingleBook.css"
 
 const style = {
@@ -42,12 +43,19 @@ export default function SingleBook(props) {
     const response = await axios.get(`/api/book/edit/${props.id}`)
     setUrl(response.data.url)
   }
+  const handleAddToFav = (e) => {
+    e.preventDefault()
+    window.location.href = `/api/book/addToFav/${props.id}`
+  }
     return (
       <div className='SingleBook'>
         {url && <Navigate replace to={url}/>}
         <Link to={`/book/${props.id}`} className='SingleBook-link'>
-          <img src={bookIMG} className="SingleBook-img" alt="book cover"/>
-          <h3 className='SingleBook-h3'>{props.bookName} {props.showAuth && <span style={{color: "rgb(88, 88, 88)"}}>-By {props.authName}</span>}</h3>
+          <div className='SingleBook-image-container'>
+            <img src={bookIMG} className="SingleBook-img" alt="book cover"/>
+            <div className='SingleBook-addToFav'><Bookmark onClick={handleAddToFav} className='SingleBook-bookmark'/></div>
+          </div>
+          <h3 className='SingleBook-h3'>{props.bookName} {props.showAuth && <span style={{color: "rgb(88, 88, 88)", display: "block"}}>-By {props.authName}</span>}</h3>
           {props.removeAble && 
             <div className='SingleBook-icons-container'>
             <Button variant="contained" color="error" className='SingleBook-icon' onClick={handleDelete}><DeleteIcon /> </Button>

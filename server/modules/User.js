@@ -13,6 +13,9 @@ const userSchema = new Schema({
     },
     books: [
         {type: Schema.Types.ObjectId, ref: "Book"}
+    ],
+    favBooks: [
+        {type: Schema.Types.ObjectId, ref: "Book"}
     ]
 })
 

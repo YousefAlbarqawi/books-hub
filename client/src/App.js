@@ -19,11 +19,15 @@ import {
   Route,
 } from "react-router-dom";
 import MyBooks from './MyBooks';
+import { Navigate } from 'react-router-dom';
+import FavBooks from './FavBooks';
 
 
 function App() {
-  const [open, setOpen] = useState(false);
-  const [snackBarMSG, setSnackBarMSG] = useState("")
+  const [openSucces, setOpenSucces] = useState(false);
+  const [openError, setOpenError] = useState(false);
+  const [snackBarSuccesMSG, setSnackBarSuccesMSG] = useState("")
+  const [snackBarErrorMSG, setSnackBarErrorMSG] = useState("")
   const [books, setBooks] = useState([])
   const [isLoggedIn, setIsLoggedIn] = useState()
   const [userInfo, setUserInfo] = useState("Anonymous")
@@ -41,17 +45,23 @@ function App() {
     
   })
 
-  const handleOpenEvent = (MSG) => {
-    setOpen(true);
-    setSnackBarMSG(MSG)
+  const handleOpenEventSucces = (MSG) => {
+    setOpenSucces(true);
+    setSnackBarSuccesMSG(MSG)
+  };
+
+  const handleOpenEventError = (MSG) => {
+    setOpenError(true);
+    setSnackBarErrorMSG(MSG)
   };
 
   const handleClose = (event, reason) => {
     if (reason === 'clickaway') {
       return;
     }
-
-    setOpen(false);
+    window.localStorage.clear({})
+    setOpenError(false);
+    setOpenSucces(false)
   };
 
   const action = (
@@ -71,18 +81,19 @@ function App() {
     <Router>
       <NavBar isLoggedIn={isLoggedIn} userInfo={userInfo}/>
       <Routes>
-        <Route exact path="/" element={<BooksHub books={books}/>}/>
-        <Route exact path="/register" element={<Register />} />
-        <Route exact path="/login" element={<Login />} />
-        <Route exact path="/logout" element={<LogOut handleOpenEvent={handleOpenEvent}/>} />
-        <Route exact path="/book/new" element={<CreateBookForm />} />
+        <Route exact path="/" element={<BooksHub books={books} handleOpenEventSucces={handleOpenEventSucces}/>} />
+        <Route exact path="/register" element={<Register handleOpenEvent={handleOpenEventSucces}/>} />
+        <Route exact path="/login" element={<Login handleOpenEventSucces={handleOpenEventSucces} handleOpenEventError={handleOpenEventError} />} />
+        <Route exact path="/logout" element={isLoggedIn ? <LogOut handleOpenEvent={handleOpenEventSucces}/> : <Navigate replace to="/login"/>} />
+        <Route exact path="/book/new" element={isLoggedIn ? <CreateBookForm /> : <Navigate replace to="/login"/>} />
+        <Route exact path='/book/fav' element={isLoggedIn ? <FavBooks /> : <Navigate replace to="/login"/>}/>
         <Route exact path="/book/:id" element={<ShowBook />} />
-        <Route exact path='/mybooks' element={<MyBooks />} />
-        <Route exact path="/book/edit/:id" element={<EditBookForm />}/>
+        <Route exact path='/mybooks' element={ isLoggedIn ? <MyBooks /> : <Navigate replace to="/login"/>}/>
+        <Route exact path="/book/edit/:id" element={isLoggedIn ? <EditBookForm handleOpenEvent={handleOpenEventSucces}/> : <Navigate replace to="/login"/>}/>
       </Routes>
     </Router>
     <Snackbar
-        open={open}
+        open={openSucces}
         autoHideDuration={6000}
         onClose={handleClose}
         message="Note archived"
@@ -90,7 +101,19 @@ function App() {
         
       > 
       <Alert onClose={handleClose} severity="success" sx={{ width: '100%' }} style={{backgroundColor: "rgb(112, 224, 112)", color: "white"}}>
-          {snackBarMSG}
+          {snackBarSuccesMSG}
+        </Alert>
+      </Snackbar>
+      <Snackbar
+        open={openError}
+        autoHideDuration={6000}
+        onClose={handleClose}
+        message="Note archived"
+        action={action}
+        
+      > 
+      <Alert onClose={handleClose} severity="error" sx={{ width: '100%' }} style={{backgroundColor: "rgb(112, 224, 112)", color: "white"}}>
+          {snackBarErrorMSG}
         </Alert>
       </Snackbar>
     </div>
@@ -98,3 +121,5 @@ function App() {
 }
 
 export default App;
+
+// 

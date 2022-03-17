@@ -4,7 +4,7 @@ import Box from '@mui/material/Box';
 import TextField from '@mui/material/TextField';
 import { useLocation, useParams } from "react-router-dom";
 
-export default function EditBookForm() {
+export default function EditBookForm(props) {
   const [bookName, setBookName] = useState();
   const [bookContent, setBookContent] = useState();
   
@@ -16,7 +16,9 @@ export default function EditBookForm() {
     setBookName(dataBookName);
     setBookContent(dataBookContent);
   })
-  
+  const handleSubmit = () => {
+    props.handleOpenEvent(`succesfuly updated ${bookName}`)
+  }
     return (
       <div className='CreateBookForm'>
             <Box
@@ -28,7 +30,7 @@ export default function EditBookForm() {
                 autoComplete="off"
                 className='formContainer'
             >
-              <form action={`/api/book/edit/${id}`} method="post" id="form">
+              <form action={`/api/book/edit/${id}`} method="post" id="form" onSubmit={handleSubmit}>
                 <TextField id="outlined-basic" label="Your book name:" variant="outlined" className='newBookName' value={bookName}  required/>
                   <TextField
                       id="outlined-multiline-static"

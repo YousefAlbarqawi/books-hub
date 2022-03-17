@@ -166,12 +166,14 @@ export default function NavBar(props) {
         </List>
         <Divider />
         <List>
-            <ListItem button key={"fav-books"}>
-              <ListItemIcon>
-                <BookIcon />
-              </ListItemIcon>
-              <ListItemText primary={"Favorite books"} />
-            </ListItem>
+           <Link to="/book/fav">
+              <ListItem button key={"fav-books"}>
+                <ListItemIcon>
+                  <BookIcon />
+                </ListItemIcon>
+                <ListItemText primary={"Favorite books"} />
+              </ListItem>
+            </Link>
             <Link to="/mybooks">
               <ListItem button key={"user-books"}>
                 <ListItemIcon>

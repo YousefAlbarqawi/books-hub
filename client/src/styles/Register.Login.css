@@ -120,7 +120,7 @@ html {
 			0 10px 10px rgba(0,0,0,0.22);
 	position: relative;
 	overflow: hidden;
-	width: 768px;
+	width: 1000px;
 	max-width: 100%;
 	min-height: 480px;
 }
@@ -248,4 +248,33 @@ html {
 	margin: 0 5px;
 	height: 40px;
 	width: 40px;
+}
+
+@media (max-width: 1036px) {
+	.Login .Login-container {
+		min-height: 400px;
+		width: 830px;
+	}
+}
+
+@media (max-width: 862px) {
+	.Login .Login-container {
+		width: 700px;
+	}
+}
+
+@media (max-width: 734px) {
+	.Login .Login-container {
+		width: 620px;
+	}
+}
+
+@media (max-width: 661px) {
+	.Login .Login-container {
+		min-height: 320px;
+		width: 530px;
+	}
+	.Login h1 {
+		font-size: 1.5em;
+	}
 }

@@ -4,6 +4,41 @@
     transition: 0.2s ease-in;
 }
 
+.SingleBook-img:hover {
+    transform: scale(1.01);
+}
+
+.SingleBook-bookmark:hover {
+    color: yellow;
+}
+
+.SingleBook-image-container {
+    position: relative;
+}
+
+.SingleBook-addToFav {
+    display: flex;
+    justify-content: center;
+    height: 30px;
+    width: 50px;
+    position: absolute;
+    top: 0;
+    right: 0.1;
+}
+
+.SingleBook-bookmark {
+    width: 1.5em !important;
+    height: 1.5em !important;
+    color: white;
+    margin-top: -5px;
+    transition: 0.3s ease-in-out !important;
+}
+
+.SingleBook {
+    transition: 0.2s ease-in-out;
+}
+
+
 .SingleBook-h3 {
     text-align: center;
 }
@@ -28,6 +63,15 @@
 
 .SingleBook-icon-margin {
     margin-left: 15px !important;
+}
+
+.SingleBook-noBooks-container {
+    display: flex;
+    flex-direction: column;
+}
+
+.SingleBook-header {
+    font-size: 23px;
 }
 
 @media (max-width: 632px) {

@@ -68,14 +68,31 @@ app.post("/api/book/edit/:id", isLoggedIn, catchAsync(async (req, res, next) => 
     res.redirect('/')
 }))
 
+app.get("/api/book/addToFav/:id", catchAsync( async (req, res, next) => {
+    const { id } = req.params
+    const book = await Book.findById(id)
+    req.user.favBooks.push(book)
+    await req.user.save()
+    res.redirect("/")
+}))
+
 app.get("/api/book/:id", catchAsync(async (req, res, next) => {
     const {id} = req.params
     const book = await Book.findById(id)
     res.json({book})
 }))
 
+app.get("/api/books/fav", catchAsync(async (req, res, next) => {
+    const favBooks = await req.user.populate("favBooks")
+    console.log(favBooks.favBooks)
+    res.json({books: favBooks.favBooks})
+}))
+
 app.get("/api/mybooks", isLoggedIn, catchAsync(async (req, res, next) => {
     const populatedBooks = await req.user.populate("books")
+    if(populatedBooks.books.length === 0) {
+        res.json({noBooks: true})
+    }
     res.json({books: populatedBooks.books})
 }))
 

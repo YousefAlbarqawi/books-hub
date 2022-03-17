@@ -5,7 +5,7 @@
 }
 
 .SingleBook-img:hover {
-    transform: scale(1.01);
+    transform: scale(1.01) translateY(1.5px);
 }
 
 .SingleBook-bookmark:hover {
@@ -62,7 +62,8 @@
 }
 
 .SingleBook-icon-margin {
-    margin-left: 15px !important;
+    margin-left: 75px !important;
+    margin-right: 8px !important;
 }
 
 .SingleBook-noBooks-container {
@@ -73,6 +74,12 @@
 .SingleBook-header {
     font-size: 23px;
 }
+
+.active {
+    color: yellow;
+}
+
+
 
 @media (max-width: 632px) {
     .SingleBook-img {

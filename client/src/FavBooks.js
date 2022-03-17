@@ -12,7 +12,7 @@ export default function FavBooks() {
   return (
     <div className='FavBooks booksContainer'>
         {books && books.map((b) => {
-            return <SingleBook bookName={b.bookName} key={b.bookName} id={b._id}/>
+            return <SingleBook bookName={b.bookName} key={b.bookName} id={b._id} favRemoveAble/>
         })}
     </div>
   )

@@ -10,6 +10,7 @@ import Modal from '@mui/material/Modal';
 import axios from "axios"
 import {Navigate} from "react-router-dom"
 import Bookmark from "@mui/icons-material/Bookmark"
+import Tooltip from '@mui/material/Tooltip';
 import "./styles/SingleBook.css"
 
 const style = {
@@ -45,22 +46,28 @@ export default function SingleBook(props) {
   }
   const handleAddToFav = (e) => {
     e.preventDefault()
+    console.log("in the add fun!")
     window.location.href = `/api/book/addToFav/${props.id}`
+  }
+  const handleRemoveFromFav = (e) => {
+    e.preventDefault()
+    console.log("in the remove func!")
+    window.location.href = `/api/book/removeFromFav/${props.id}`
   }
     return (
       <div className='SingleBook'>
         {url && <Navigate replace to={url}/>}
         <Link to={`/book/${props.id}`} className='SingleBook-link'>
-          {props.addToFavOption ? 
+          {props.addToFavOption || props.favRemoveAble ? 
             <div className='SingleBook-image-container'>
               <img src={bookIMG} className="SingleBook-img" alt="book cover"/>
-              <div className='SingleBook-addToFav'><Bookmark onClick={handleAddToFav} className='SingleBook-bookmark'/></div>
+              <div className={`SingleBook-addToFav ${props.favRemoveAble && "active"}`}><Tooltip title={props.favRemoveAble ? "remove this book from your favorites" : "add this book to your favorites"} placement='right' arrow><Bookmark onClick={ props.favRemoveAble ? handleRemoveFromFav : handleAddToFav} className={`SingleBook-bookmark ${props.favRemoveAble && "active"}`}/></Tooltip> </div>
             </div>
           :
             <img src={bookIMG} className="SingleBook-img" alt="book cover"/>
           }
           
-          <h3 className='SingleBook-h3'>{props.bookName} {props.showAuth && <span style={{color: "rgb(88, 88, 88)", display: "block"}}>-By {props.authName}</span>}</h3>
+          <h3 className='SingleBook-h3'>{props.bookName} {props.showAuth && <Tooltip title="auther's name" placement='bottom' arrow><span style={{color: "rgb(88, 88, 88)", display: "block"}}>-By {props.authName}</span></Tooltip>}</h3>
           {props.removeAble && 
             <div className='SingleBook-icons-container'>
             <Button variant="contained" color="error" className='SingleBook-icon' onClick={handleDelete}><DeleteIcon /> </Button>
@@ -74,10 +81,10 @@ export default function SingleBook(props) {
         aria-describedby="modal-modal-description"
       >
         <Box sx={style}>
-          <Typography id="modal-modal-title" variant="h6" component="h2" style={{color: "black"}}>
+          <Typography id="modal-modal-title" variant="h6" component="h2" style={{color: "black"}} >
             are you sure?
             <Button variant="contained" color="error" className='SingleBook-icon SingleBook-icon-margin' onClick={handleClose}>No </Button>
-            <Button variant="contained" color="primary" className='SingleBook-icon SingleBook-icon-margin' onClick={confirmDelete}>Yes</Button>
+            <Button variant="contained" color="primary" className='SingleBook-icon' onClick={confirmDelete}>Yes</Button>
           </Typography>
           
         </Box>

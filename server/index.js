@@ -82,6 +82,20 @@ app.get("/api/book/addToFav/:id", isLoggedIn, catchAsync( async (req, res, next)
     })
 }))
 
+app.get("/api/book/removeFromFav/:id", isLoggedIn, catchAsync(async (req, res, next) => {
+    const { id } = req.params
+    const book = await Book.findById(id)
+    const populatedBooks = await req.user.populate("favBooks")
+    populatedBooks.favBooks.map(async (b) => {
+        if(b.bookName === book.bookName) {
+            populatedBooks.favBooks.filter((bk) => {
+                bk.bookName !== book.bookName
+            })
+        }
+    })
+    res.redirect("/book/fav")
+}))
+
 app.get("/api/book/:id", catchAsync(async (req, res, next) => {
     const {id} = req.params
     const book = await Book.findById(id)
@@ -110,12 +124,14 @@ app.post("/api/register", catchAsync(async (req, res, next) => {
     const {username, email, password} = req.body
     const user = new User({email, username})
     const newUser = await User.register(user, password)
+    const defaultFavBook = await Book.findOne({bookName: "Welcome by the dev"})
     req.login(newUser, function(err) {
             if (err) {
                 console.log(err);
             }
         }
     );
+    newUser.favBooks.push(defaultFavBook)
     await newUser.save()
     res.redirect("/")
 }))

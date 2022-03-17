@@ -23,7 +23,7 @@ export default function LogOut(props) {
     const confirmLogout = () => {
         props.handleOpenEvent("succesfuly logged out")
         window.location.reload()
-        window.location.href = "/"
+        window.location.href = "/api/logout"
     }
     return (
       <div>
@@ -37,7 +37,7 @@ export default function LogOut(props) {
           <Typography id="modal-modal-title" variant="h6" component="h2" style={{color: "black"}}>
             are you sure?
             <Button variant="contained" color="error" className='SingleBook-icon SingleBook-icon-margin' onClick={handleClose}>No </Button>
-            <Button variant="contained" color="primary" className='SingleBook-icon SingleBook-icon-margin' onClick={confirmLogout}>Yes</Button>
+            <Button variant="contained" color="primary" className='SingleBook-icon ' onClick={confirmLogout}>Yes</Button>
           </Typography>
         </Box>
       </Modal>

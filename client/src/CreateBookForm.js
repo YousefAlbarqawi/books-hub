@@ -1,9 +1,16 @@
-import React from 'react'
+import React, { useEffect } from 'react'
 import "./styles/CreateBookForm.css"
 import Box from '@mui/material/Box';
 import TextField from '@mui/material/TextField';
+import axios from "axios"
 
 export default function CreateBookForm() {
+  useEffect(async () => {
+    const response = await axios.post("/api/isLoggedIn")
+        if(!response.data.isLoggedIn) {
+          window.location.href = "/login"
+        }
+  })
     return (
       <div className='CreateBookForm'>
             <Box

@@ -3,11 +3,15 @@ import axios from "axios"
 import SingleBook from "./SingleBook"
 
 
-export default function FavBooks() {
+export default function FavBooks(props) {
     const [books, setBooks] = useState()
     useEffect(async () => {
-        const response = await axios.get("/api/books/fav")
-        setBooks(response.data.books)
+        const response = await axios.post("/api/isLoggedIn")
+        if(!response.data.isLoggedIn) {
+          window.location.href = "/login"
+        }
+        const response2 = await axios.get("/api/books/fav")
+        setBooks(response2.data.books)
     }, [])
   return (
     <div className='FavBooks booksContainer'>

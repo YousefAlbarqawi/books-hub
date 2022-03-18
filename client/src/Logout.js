@@ -1,4 +1,5 @@
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
+import axios from "axios"
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 import Modal from '@mui/material/Modal';
@@ -19,6 +20,12 @@ const style = {
 
 export default function LogOut(props) {
   const [open, setOpen] = useState(true);
+  useEffect(async () => {
+    const response = await axios.post("/api/isLoggedIn")
+        if(!response.data.isLoggedIn) {
+          window.location.href = "/login"
+        }
+  })
   const handleClose = () => { setOpen(false); window.history.back()};
     const confirmLogout = () => {
         props.handleOpenEvent("succesfuly logged out")

@@ -15,6 +15,10 @@ export default function MyBooks(props) {
       } else if(response.data.noBooks) {
         setNoBooks(response.data.noBooks)
       }
+      const response2 = await axios.post("/api/isLoggedIn")
+        if(!response2.data.isLoggedIn) {
+          window.location.href = "/login"
+        }
   })
   const handleClick = () => {
     window.location.href = "/book/new"

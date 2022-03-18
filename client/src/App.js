@@ -19,7 +19,6 @@ import {
   Route,
 } from "react-router-dom";
 import MyBooks from './MyBooks';
-import { Navigate } from 'react-router-dom';
 import FavBooks from './FavBooks';
 
 
@@ -34,15 +33,14 @@ function App() {
 
 
   useEffect(async () => {
-    const response = await axios.get("/api/books")
-    setBooks(response.data.books)
     const response2 = await axios.post("/api/isLoggedIn")
     setIsLoggedIn(response2.data.isLoggedIn)
+    const response = await axios.get("/api/books")
+    setBooks(response.data.books)
     if(isLoggedIn) {
       const response3 = await axios.get("/api/userInfo")
       setUserInfo(response3.data.user)
     }
-    
   })
 
   const handleOpenEventSucces = (MSG) => {
@@ -84,12 +82,12 @@ function App() {
         <Route exact path="/" element={<BooksHub books={books} handleOpenEventSucces={handleOpenEventSucces}/>} />
         <Route exact path="/register" element={<Register handleOpenEvent={handleOpenEventSucces}/>} />
         <Route exact path="/login" element={<Login handleOpenEventSucces={handleOpenEventSucces} handleOpenEventError={handleOpenEventError} user={userInfo}/>} />
-        <Route exact path="/logout" element={isLoggedIn ? <LogOut handleOpenEvent={handleOpenEventSucces}/> : <Navigate replace to="/login"/>} />
-        <Route exact path="/book/new" element={isLoggedIn ? <CreateBookForm /> : <Navigate replace to="/login"/>} />
-        <Route exact path='/book/fav' element={isLoggedIn ? <FavBooks /> : <Navigate replace to="/login"/>}/>
+        <Route exact path="/logout" element={<LogOut handleOpenEvent={handleOpenEventSucces}/>} />
+        <Route exact path="/book/new" element={<CreateBookForm />} />
+        <Route exact path='/book/fav' element={<FavBooks />}/>
         <Route exact path="/book/:id" element={<ShowBook />} />
-        <Route exact path='/mybooks' element={ isLoggedIn ? <MyBooks /> : <Navigate replace to="/login"/>}/>
-        <Route exact path="/book/edit/:id" element={isLoggedIn ? <EditBookForm handleOpenEvent={handleOpenEventSucces}/> : <Navigate replace to="/login"/>}/>
+        <Route exact path='/mybooks' element={<MyBooks />}/>
+        <Route exact path="/book/edit/:id" element={<EditBookForm handleOpenEvent={handleOpenEventSucces}/>}/>
       </Routes>
     </Router>
     <Snackbar

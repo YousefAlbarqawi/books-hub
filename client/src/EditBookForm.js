@@ -3,6 +3,8 @@ import "./styles/CreateBookForm.css"
 import Box from '@mui/material/Box';
 import TextField from '@mui/material/TextField';
 import { useLocation, useParams } from "react-router-dom";
+import axios from "axios"
+
 
 export default function EditBookForm(props) {
   const [bookName, setBookName] = useState();
@@ -10,11 +12,15 @@ export default function EditBookForm(props) {
   
   const query = new URLSearchParams(useLocation().search);
   let { id } = useParams();
-  useEffect(() => {
+  useEffect( async () => {
     const dataBookName = query.get("bookName");
     const dataBookContent = query.get("bookContent");
     setBookName(dataBookName);
     setBookContent(dataBookContent);
+    const response = await axios.post("/api/isLoggedIn")
+        if(!response.data.isLoggedIn) {
+          window.location.href = "/login"
+        }
   })
   const handleSubmit = () => {
     props.handleOpenEvent(`succesfuly updated ${bookName}`)

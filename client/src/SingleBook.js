@@ -24,6 +24,7 @@ const style = {
   boxShadow: 24,
   borderRadius: "5px",
   p: 4,
+
 };
 
 export default function SingleBook(props) {
@@ -70,8 +71,8 @@ export default function SingleBook(props) {
           <h3 className='SingleBook-h3'>{props.bookName} {props.showAuth && <Tooltip title="auther's name" placement='bottom' arrow><span style={{color: "rgb(88, 88, 88)", display: "block"}}>-By {props.authName}</span></Tooltip>}</h3>
           {props.removeAble && 
             <div className='SingleBook-icons-container'>
-            <Button variant="contained" color="error" className='SingleBook-icon' onClick={handleDelete}><DeleteIcon /> </Button>
-            <Button variant="contained" color="primary" className='SingleBook-icon' onClick={handleEdit}><EditIcon /> </Button>
+            <Button variant="contained" color="error" className='SingleBook-icon' onClick={handleDelete}><DeleteIcon className="SingleBook-icon-content"/> </Button>
+            <Button variant="contained" color="primary" className='SingleBook-icon' onClick={handleEdit}><EditIcon className="SingleBook-icon-content"/> </Button>
             </div>}
         </Link>
         <Modal
@@ -80,7 +81,7 @@ export default function SingleBook(props) {
         aria-labelledby="modal-modal-title"
         aria-describedby="modal-modal-description"
       >
-        <Box sx={style}>
+        <Box sx={style} className="SingleBook-modal">
           <Typography id="modal-modal-title" variant="h6" component="h2" style={{color: "black"}} >
             are you sure?
             <Button variant="contained" color="error" className='SingleBook-icon SingleBook-icon-margin' onClick={handleClose}>No </Button>

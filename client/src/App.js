@@ -20,6 +20,7 @@ import {
 } from "react-router-dom";
 import MyBooks from './MyBooks';
 import FavBooks from './FavBooks';
+import ErrorPage from './ErrorPage'
 
 
 function App() {
@@ -88,6 +89,7 @@ function App() {
         <Route exact path="/book/:id" element={<ShowBook />} />
         <Route exact path='/mybooks' element={<MyBooks />}/>
         <Route exact path="/book/edit/:id" element={<EditBookForm handleOpenEvent={handleOpenEventSucces}/>}/>
+        <Route exact path="/error/page" element={<ErrorPage />}/>
       </Routes>
     </Router>
     <Snackbar

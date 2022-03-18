@@ -7,7 +7,8 @@ const User = require("./User")
 const bookSchema = new Schema({
     bookName: {
         type: String,
-        required: true
+        required: true,
+        unique: true
     },
     bookContent: {
         type: String,

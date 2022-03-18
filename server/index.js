@@ -2,7 +2,6 @@ const express = require("express")
 const session = require("express-session")
 const passport = require("passport")
 const LocalStrategy = require("passport-local")
-const catchAsync = require("./utils/catchAsync")
 const cors = require('cors');
 require('dotenv').config();
 
@@ -33,108 +32,146 @@ const isLoggedIn = async (req, res, next) => {
     }
 }
 
-app.get("/api/books", catchAsync(async (req, res, next) => {
+app.get("/api/books", async (req, res, next) => {
     const books = await Book.find({}).populate("auth")
     res.json({books: books})
-}))
+})
 
-app.post("/api/book/new", isLoggedIn, catchAsync(async (req, res, next) => {
-    const {bookName, bookContent} = req.body
-    const book = new Book({bookName, bookContent})
-    book.auth = req.user
-    req.user.books.push(book)
-    await book.save()
-    await req.user.save()
-    res.redirect("/")
-}))
-
-app.get("/api/book/delete/:id",isLoggedIn, catchAsync(async (req, res, next) => {
-    const {id} = req.params
-    await Book.findByIdAndDelete(id)
-    res.redirect("/")
-}))
-
-app.get("/api/book/edit/:id", isLoggedIn, catchAsync(async (req, res, next) => {
-    const {id} = req.params
-    const book = await Book.findById(id)
-    res.json({url: `/book/edit/${book._id}?bookName=${book.bookName}&bookContent=${book.bookContent}`})
-}))
-
-app.post("/api/book/edit/:id", isLoggedIn, catchAsync(async (req, res, next) => {
-    const { updatedBookContent} = req.body
-    const {id} = req.params
-    const updatedBook = await Book.findByIdAndUpdate(id, {bookContent: updatedBookContent})
-    res.redirect('/')
-}))
-
-app.get("/api/book/addToFav/:id", isLoggedIn, catchAsync( async (req, res, next) => {
-    const { id } = req.params
-    const book = await Book.findById(id)
-    const populatedBooks = await req.user.populate("favBooks")
-    populatedBooks.favBooks.map(async (b) => {
-        if(book.bookName === b.bookName) {
-            res.redirect("/")
-        } else {
-            req.user.favBooks.push(book)
-            await req.user.save()
-            res.redirect("/")
-        }
-    })
-}))
-
-app.get("/api/book/removeFromFav/:id", isLoggedIn, catchAsync(async (req, res, next) => {
-    const { id } = req.params
-    const book = await Book.findById(id)
-    const populatedBooks = await req.user.populate("favBooks")
-    populatedBooks.favBooks.map(async (b) => {
-        if(b.bookName === book.bookName) {
-            populatedBooks.favBooks.filter((bk) => {
-                bk.bookName !== book.bookName
-            })
-        }
-    })
-    res.redirect("/book/fav")
-}))
-
-app.get("/api/book/:id", catchAsync(async (req, res, next) => {
-    const {id} = req.params
-    const book = await Book.findById(id)
-    res.json({book})
-}))
-
-app.get("/api/books/fav", catchAsync(async (req, res, next) => {
-    const favBooks = await req.user.populate("favBooks")
-    res.json({books: favBooks.favBooks})
-}))
-
-app.get("/api/mybooks", isLoggedIn, catchAsync(async (req, res, next) => {
-    const populatedBooks = await req.user.populate("books")
-    if(populatedBooks.books.length === 0) {
-        res.json({noBooks: true})
+app.post("/api/book/new", isLoggedIn, async (req, res, next) => {
+    try{
+        const {bookName, bookContent} = req.body
+        const book = new Book({bookName, bookContent})
+        book.auth = req.user
+        req.user.books.push(book)
+        await book.save()
+        await req.user.save()
+        res.redirect("/")
+    } catch(err) {
+        next(err)
     }
-    res.json({books: populatedBooks.books})
-}))
+})
+
+app.get("/api/book/delete/:id",isLoggedIn, async (req, res, next) => {
+    try{
+        const {id} = req.params
+        await Book.findByIdAndDelete(id)
+        res.redirect("/")
+    } catch(err) {
+        next(err)
+    }
+})
+
+app.get("/api/book/edit/:id", isLoggedIn, async (req, res, next) => {
+    try {
+        const {id} = req.params
+        const book = await Book.findById(id)
+        res.json({url: `/book/edit/${book._id}?bookName=${book.bookName}&bookContent=${book.bookContent}`})
+    } catch(err) {
+        next(err)
+    }
+})
+
+app.post("/api/book/edit/:id", isLoggedIn, async (req, res, next) => {
+    try {
+        const { updatedBookContent} = req.body
+        const {id} = req.params
+        const updatedBook = await Book.findByIdAndUpdate(id, {bookContent: updatedBookContent})
+        res.redirect('/')
+    } catch(err) {
+        next(err)
+    }
+})
+
+app.get("/api/book/addToFav/:id", isLoggedIn, async (req, res, next) => {
+    try {
+        const { id } = req.params
+        const book = await Book.findById(id)
+        const populatedBooks = await req.user.populate("favBooks")
+        populatedBooks.favBooks.map(async (b) => {
+            if(book.bookName === b.bookName) {
+                res.redirect("/")
+            } else {
+                req.user.favBooks.push(book)
+                await req.user.save()
+                res.redirect("/")
+            }
+        })
+    } catch(err) {
+        next(err)
+    }
+    
+})
+
+app.get("/api/book/removeFromFav/:id", isLoggedIn, async (req, res, next) => {
+    try {
+        const { id } = req.params
+        const book = await Book.findById(id)
+        const populatedBooks = await req.user.populate("favBooks")
+        populatedBooks.favBooks.filter((b) => {
+            b.bookName == book.bookName
+        })
+        await req.user.save()
+        res.redirect("/book/fav")
+    } catch(err) {
+        next(err)
+    }
+})
+
+app.get("/api/book/:id", async (req, res, next) => {
+    try {
+        const {id} = req.params
+        const book = await Book.findById(id)
+        res.json({book})
+    } catch(err) {
+        next(err)
+    }
+})
+
+app.get("/api/books/fav", async (req, res, next) => {
+    try {
+        const favBooks = await req.user.populate("favBooks")
+        res.json({books: favBooks.favBooks})
+    } catch(err) {
+        next(err)
+    }
+})
+
+app.get("/api/mybooks", isLoggedIn, async (req, res, next) => {
+    try {
+        const populatedBooks = await req.user.populate("books")
+        if(populatedBooks.books.length === 0) {
+            res.json({noBooks: true})
+        }
+        res.json({books: populatedBooks.books})
+    } catch(err) {
+        next(err)
+    }
+})
 
 app.get("/api/userInfo", isLoggedIn, (req, res) => {
     const user = req.user
     res.json({user})
 })
 
-app.post("/api/register", catchAsync(async (req, res, next) => {
-    const {username, email, password} = req.body
-    const user = new User({email, username})
-    const newUser = await User.register(user, password)
-    const defaultFavBook = await Book.findOne({bookName: "Welcome by the dev"})
-    req.login(newUser, function(err) {
-            if (err) {
-                console.log(err);
+app.post("/api/register", async (req, res, next) => {
+    try {
+        const {username, email, password} = req.body
+        const user = new User({email, username})
+        const newUser = await User.register(user, password)
+        const defaultFavBook = await Book.findOne({bookName: "Welcome by the dev"})
+        req.login(newUser, function(err) {
+                if (err) {
+                    console.log(err);
+                }
             }
-        }
-    );
-    newUser.favBooks.push(defaultFavBook)
-    await newUser.save()
-    res.redirect("/")
-}))
+        );
+        newUser.favBooks.push(defaultFavBook)
+        await newUser.save()
+        res.redirect("/")
+    } catch(err) {
+        next(err)
+    }
+})
 
 app.post("/api/login", passport.authenticate('local', { failureRedirect: '/login' }), (req, res) => {
     res.redirect("/")
@@ -155,7 +192,7 @@ app.post("/api/isLoggedIn", (req, res) => {
 })
 
 app.use((err, req, res, next) => {
-    res.send(err)
+    res.redirect(`/error/Page?errorContent=${err}`)
 })
 
 const port = process.env.PORT || 5000;

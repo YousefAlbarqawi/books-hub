@@ -51,6 +51,7 @@
 .SingleBook-icons-container {
     display: flex;
     justify-content: space-around;
+    flex-wrap: nowrap;
 }
 
 .SingleBook-icon {
@@ -80,7 +81,6 @@
 }
 
 
-
 @media (max-width: 632px) {
     .SingleBook-img {
         width: 170px;
@@ -91,13 +91,29 @@
     }
 }
 
-@media (max-width: 424px) {
+@media (max-width: 429px) {
     .SingleBook-img {
         width: 130px;
     }
     .SingleBook-h3 {
         font-size: 15px;
         font-weight: 900;
+    }
+    .SingleBook-icon {
+        min-width: 35px !important;
+    }
+    .SingleBook-icon-margin {
+        margin-left: 50px ;
+    }
+    .SingleBook-icon-content {
+        width: 0.8em !important;
+        height: 0.8em !important;
+    }
+    .SingleBook-modal {
+        width: 350px !important;
+    }
+    .SingleBook-h3 {
+        width: 130px;
     }
 }
 
@@ -108,5 +124,6 @@
     .SingleBook-h3 {
         font-size: 14px;
         font-weight: 900;
+        width: 110px;
     }
 }

@@ -19,10 +19,13 @@ import LockOpenIcon from '@material-ui/icons/LockOpen';
 import VpnKeyIcon from '@material-ui/icons/VpnKey';
 import HomeIcon from '@material-ui/icons/Home';
 import BookIcon from '@material-ui/icons/Book';
+import CodeOffIcon from '@mui/icons-material/CodeOff';
 import ImportContactsIcon from '@material-ui/icons/ImportContacts';
 import AddIcon from '@material-ui/icons/Add';
 import { Link } from 'react-router-dom';
 import AccountCircleIcon from '@mui/icons-material/AccountCircle';
+import Tooltip from '@mui/material/Tooltip';
+
 import "./styles/NavBar.css"
 
 const drawerWidth = 240;
@@ -133,36 +136,17 @@ export default function NavBar(props) {
               <ListItemText primary={"Home"} />
             </ListItem>
           </Link>
-           {props.isLoggedIn ?
-            <Link to="/logout">
-              <ListItem button key={"logout"}>
-                <ListItemIcon>
-                  <LockOpenIcon />
-                </ListItemIcon>
-                <ListItemText primary={"Logout"} />
-              </ListItem>
-            </Link>
-            :
-            <div>
-            <Link to="/login">
-              <ListItem button key={"login"}>
-                <ListItemIcon>
-                  <LockOpenIcon />
-                </ListItemIcon>
-                <ListItemText primary={"Login"} />
-              </ListItem>
-            </Link>
-          
-            <Link to="/register">
-              <ListItem button key={"register"}>
-                <ListItemIcon>
-                  <VpnKeyIcon />
-                </ListItemIcon>
-                <ListItemText primary={"Register"} />
-              </ListItem>
-            </Link>
-          </div>
-           }
+          <Tooltip title="Code source at GitHub" arrow>
+              <a href="https://github.com/yousefalkhatibDev/books-hub">
+                <ListItem button key={"source"} >
+                      <ListItemIcon>
+                        <CodeOffIcon />
+                      </ListItemIcon>
+                    <ListItemText primary={"Source"} />
+                </ListItem>
+              </a>
+            </Tooltip>
+           
         </List>
         <Divider />
         <List>
@@ -193,14 +177,48 @@ export default function NavBar(props) {
               </ListItem>
             </Link>
             <Divider />
-            {props.isLoggedIn && 
-            <ListItem button key={"user-info"} >
+            {props.isLoggedIn ?
+           <Tooltip title={`log out from ${props.userInfo.username}`} arrow>
+            <Link to="/logout">
+              <ListItem button key={"logout"}>
                 <ListItemIcon>
-                  <AccountCircleIcon />
+                  <LockOpenIcon />
                 </ListItemIcon>
-              <ListItemText primary={props.userInfo.username} />
-            </ListItem>}
-              
+                <ListItemText primary={"Logout"} />
+              </ListItem>
+            </Link>
+            </Tooltip>
+            :
+            <div>
+            <Link to="/login">
+              <ListItem button key={"login"}>
+                <ListItemIcon>
+                  <LockOpenIcon />
+                </ListItemIcon>
+                <ListItemText primary={"Login"} />
+              </ListItem>
+            </Link>
+          
+            <Link to="/register">
+              <ListItem button key={"register"}>
+                <ListItemIcon>
+                  <VpnKeyIcon />
+                </ListItemIcon>
+                <ListItemText primary={"Register"} />
+              </ListItem>
+            </Link>
+          </div>
+           }
+           {props.isLoggedIn && 
+            <Tooltip title={props.userInfo.email} arrow>
+              <ListItem button key={"user-info"} >
+                  <ListItemIcon>
+                    <AccountCircleIcon />
+                  </ListItemIcon>
+                <ListItemText primary={props.userInfo.username} />
+              </ListItem>
+            </Tooltip>
+            }
         </List>
       </Drawer>
       <Main open={open}>

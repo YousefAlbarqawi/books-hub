@@ -26,6 +26,7 @@
 .ShowBook-content {
     font-size: 20px;
     width: 85%;
+    text-align:justify ;
 }
 
 .ShowBook-goback {
@@ -46,5 +47,20 @@
     }
     .ShowBook-content {
         width: 95%;
+    }
+}
+
+@media (max-width: 637px) {
+    .ShowBook-content {
+        width: 99%;
+        font-size: 15px;
+        font-weight: 600;
+    }
+}
+
+@media (max-width: 361px) {
+    .ShowBook-content {
+        font-size: 13px;
+        font-weight: 800;
     }
 }

@@ -3,19 +3,24 @@ const session = require("express-session")
 const passport = require("passport")
 const LocalStrategy = require("passport-local")
 const cors = require('cors');
+const helmet = require("helmet")
 require('dotenv').config();
 
 const app = express()
 
+const db_url = process.env.DB_URL
 const mongoose = require('mongoose');
-mongoose.connect('mongodb://localhost:27017/booksHub');
+mongoose.connect(db_url);
 const User = require("./modules/User")
 const Book = require("./modules/Book")
+const MongoStore = require('connect-mongo');
 
 app.use(cors())
+app.use(helmet())
 app.use(express.urlencoded({extended: false}))
 app.use(express.json())
-app.use(session({secret: process.env.SECRET, resave: true, saveUninitialized: false,}))
+app.use(session({secret: process.env.SECRET, resave: false, saveUninitialized: true, cookie: {httpOnly: true, expires: Date.now() + 1000 * 60 * 60 * 24 * 7, maxAge: 1000 * 60 * 60 * 24 * 7}, store: MongoStore.create({ mongoUrl: db_url, touchAfter: 24 * 60 * 60})}))
+
 
 app.use(passport.initialize());
 app.use(passport.session());
@@ -158,7 +163,7 @@ app.post("/api/register", async (req, res, next) => {
         const {username, email, password} = req.body
         const user = new User({email, username})
         const newUser = await User.register(user, password)
-        const defaultFavBook = await Book.findOne({bookName: "Welcome by the dev"})
+        const defaultFavBook = await Book.findOne({bookName: "Welcome !"})
         req.login(newUser, function(err) {
                 if (err) {
                     console.log(err);
@@ -180,6 +185,10 @@ app.post("/api/login", passport.authenticate('local', { failureRedirect: '/login
 
 app.get("/api/logout",isLoggedIn, (req, res) => {
     req.logOut()
+    req.session.destroy(err => {
+        if (err) return next(err)
+      })
+      res.clearCookie('connect.sid');
     res.redirect("/")
 })
 
@@ -196,6 +205,10 @@ app.use((err, req, res, next) => {
 })
 
 const port = process.env.PORT || 5000;
+
+if(process.env.NODE_ENV === "production") {
+    app.use(express.static("client/build"))
+}
 
 app.listen(port, () => {
     console.log("working on port 5000")

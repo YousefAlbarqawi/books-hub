@@ -1,6 +1,5 @@
 const express = require("express");
 const mongoose = require("mongoose");
-mongoose.connect('mongodb://localhost:27017/booksHub');
 const { Schema } = mongoose
 const User = require("./User") 
 
@@ -12,7 +11,8 @@ const bookSchema = new Schema({
     },
     bookContent: {
         type: String,
-        required: true
+        required: true,
+        unique: true
     },
     auth: {type: Schema.Types.ObjectId, ref: "User", required: true}
 })

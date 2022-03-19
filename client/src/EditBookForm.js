@@ -9,16 +9,22 @@ import axios from "axios"
 export default function EditBookForm(props) {
   const [bookName, setBookName] = useState();
   const [bookContent, setBookContent] = useState();
+
   
   const query = new URLSearchParams(useLocation().search);
+  
   let { id } = useParams();
   useEffect( async () => {
+    const response = await axios.get(`/api/isAuth/${id}`)
+    if(response.data.isAuth === false) {
+      window.location.href = "/"
+    }
     const dataBookName = query.get("bookName");
     const dataBookContent = query.get("bookContent");
     setBookName(dataBookName);
     setBookContent(dataBookContent);
-    const response = await axios.post("/api/isLoggedIn")
-        if(!response.data.isLoggedIn) {
+    const response2 = await axios.post("/api/isLoggedIn")
+        if(!response2.data.isLoggedIn) {
           window.location.href = "/login"
         }
   })

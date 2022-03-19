@@ -127,3 +127,29 @@
         width: 110px;
     }
 }
+
+@media (max-height: 550px) and (orientation: landscape) {
+    .SingleBook-img {
+        width: 130px;
+    }
+    .SingleBook-h3 {
+        font-size: 15px;
+        font-weight: 900;
+    }
+    .SingleBook-icon {
+        min-width: 35px !important;
+    }
+    .SingleBook-icon-margin {
+        margin-left: 50px ;
+    }
+    .SingleBook-icon-content {
+        width: 0.8em !important;
+        height: 0.8em !important;
+    }
+    .SingleBook-modal {
+        width: 350px !important;
+    }
+    .SingleBook-h3 {
+        width: 130px;
+    }
+}

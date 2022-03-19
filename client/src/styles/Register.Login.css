@@ -111,6 +111,7 @@ html {
 	padding: 12px 15px;
 	margin: 8px 0;
 	width: 100%;
+	border-radius: 5px;
 }
 
 .Login .Login-container {
@@ -278,4 +279,132 @@ html {
 		font-size: 1.5em;
 	}
 	
+}
+
+@media (max-height: 550px) and (orientation: landscape) {
+	.Login .Login-container {
+		min-height: 265px;
+		width: 500px;
+	} 
+	.Login h1 {
+		font-size: 1em;
+	}
+	.Login p {
+		font-size: 9px;
+	}
+	.Login input {
+		padding: 6px 9px;
+		width: 140%;
+	}
+}
+
+@media (max-width: 573px)  {
+	.Login .Login-container {
+		min-height: 270px;
+		width: 445px;
+	} 
+	.Login h1 {
+		font-size: 1.2em;
+	}
+	.Login p {
+		font-size: 11px;
+	}
+	.Login button {
+		padding: 10px 40px !important; 
+		font-size: 8px !important;
+	}
+	.Login a {
+		font-size: 11px;
+	}
+	.Login input {
+		padding: 10px 13px;
+		width: 120%;
+	}
+}
+
+@media (max-width: 474px) {
+	.Login .Login-container {
+		width: 400px;
+	} 
+	.Login h1 {
+		font-size: 1em;
+	}
+	.Login p {
+		font-size: 9px;
+	}
+	.Login input {
+		padding: 6px 9px;
+		width: 140%;
+	}
+}
+
+@media (max-width: 434px) {
+	.Login .Login-container {
+		min-height: 240px;
+		width: 350px;
+	} 
+	.Login h1 {
+		font-size: 0.85em;
+	}
+	.Login button {
+		padding: 9px 37px !important; 
+		font-size: 7px !important;
+	}
+	.Login input {
+		padding: 6px 9px;
+		width: 160%;
+	}
+}
+
+@media (max-width: 383px) {
+	.Login .Login-container {
+		min-height: 245px;
+		width: 310px;
+	} 
+	.Login h1 {
+		font-size: 0.7em;
+	}
+	.Login p {
+		font-size: 7px;
+	}
+	.Login a {
+		font-size: 8.2px;
+		font-weight: 500;
+	}
+	.Login input {
+		padding: 6px 9px;
+		width: 180%;
+	}
+}
+
+@media (max-width: 336px) {
+	.Login .Login-container {
+		min-height: 205px;
+		width: 290px;
+	} 
+	.Login h1 {
+		font-size: 0.5em;
+	}
+	.Login p {
+		font-size: 7px;
+		font-weight: 800;
+	}
+	.Login a {
+		font-size: 8px;
+	}
+	.Login button {
+		padding: 8px 35px !important; 
+		font-size: 6px !important;
+	}
+	.Login input {
+		padding: 5px 7px;
+		width: 220%;
+		font-size: 10px;
+	}
+	.Login-overlay-panel {
+		padding: 0 30px !important;
+	}
+	.Login form {
+		padding: 0 45px;
+	}
 }

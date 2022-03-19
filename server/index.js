@@ -4,6 +4,7 @@ const passport = require("passport")
 const LocalStrategy = require("passport-local")
 const cors = require('cors');
 const helmet = require("helmet")
+const ExpressError = require("./utils/expressError")
 require('dotenv').config();
 
 const app = express()
@@ -38,8 +39,12 @@ const isLoggedIn = async (req, res, next) => {
 }
 
 app.get("/api/books", async (req, res, next) => {
-    const books = await Book.find({}).populate("auth")
-    res.json({books: books})
+    try {
+        const books = await Book.find({}).populate("auth")
+        res.json({books: books})
+    } catch(err) {
+        next(err)
+    }
 })
 
 app.post("/api/book/new", isLoggedIn, async (req, res, next) => {
@@ -56,11 +61,17 @@ app.post("/api/book/new", isLoggedIn, async (req, res, next) => {
     }
 })
 
-app.get("/api/book/delete/:id",isLoggedIn, async (req, res, next) => {
+app.get("/api/book/delete/:id", isLoggedIn, async (req, res, next) => {
     try{
         const {id} = req.params
-        await Book.findByIdAndDelete(id)
-        res.redirect("/")
+        const book = await Book.findById(id).populate("auth")
+        if(req.user.username === book.auth.username) {
+            await Book.findByIdAndDelete(id)
+            res.redirect("/")
+        } else {
+            throw new ExpressError("You dont have permissions to do that.", 500)
+        }
+        
     } catch(err) {
         next(err)
     }
@@ -94,7 +105,7 @@ app.get("/api/book/addToFav/:id", isLoggedIn, async (req, res, next) => {
         const populatedBooks = await req.user.populate("favBooks")
         populatedBooks.favBooks.map(async (b) => {
             if(book.bookName === b.bookName) {
-                res.redirect("/")
+                next(new ExpressError("You cant add the same book to your favorites.", 400))
             } else {
                 req.user.favBooks.push(book)
                 await req.user.save()
@@ -111,11 +122,10 @@ app.get("/api/book/removeFromFav/:id", isLoggedIn, async (req, res, next) => {
     try {
         const { id } = req.params
         const book = await Book.findById(id)
-        const populatedBooks = await req.user.populate("favBooks")
-        populatedBooks.favBooks.filter((b) => {
-            b.bookName == book.bookName
-        })
-        await req.user.save()
+        if(book.bookName === "Welcome !") {
+            throw new ExpressError("You cant remove this book.", 400)
+        }
+        const user = await User.updateOne({username: req.user.username}, {$pull: {favBooks: id}})
         res.redirect("/book/fav")
     } catch(err) {
         next(err)
@@ -193,23 +203,41 @@ app.get("/api/logout",isLoggedIn, (req, res) => {
 })
 
 app.post("/api/isLoggedIn", (req, res) => {
-    if(req.isAuthenticated()) {
-        res.json({isLoggedIn: true})
-    } else {
-        res.json({isLoggedIn: false})
+    try {
+        if(req.isAuthenticated()) {
+            res.json({isLoggedIn: true})
+        } else {
+            res.json({isLoggedIn: false})
+        }
+    } catch(err) {
+        next(err)
+    }
+})
+
+app.get("/api/isAuth/:id", isLoggedIn, async (req, res, next) => {
+    try {
+        const {id} = req.params
+        const book = await Book.findById(id).populate("auth")
+        console.log(book.auth)
+        if(req.user.username === book.auth.username) {
+            res.json({isAuth: true})
+        } else {
+            res.json({isAuth: false})
+        }
+    } catch(err) {
+        next(err)
     }
 })
 
 app.use((err, req, res, next) => {
-    res.redirect(`/error/Page?errorContent=${err}`)
+    const { message, status } = err
+    const error = message || err
+    res.status(status)
+    res.redirect(`/error/Page?errorContent=${error}`)
 })
 
 const port = process.env.PORT || 5000;
 
-if(process.env.NODE_ENV === "production") {
-    app.use(express.static("client/build"))
-}
-
 app.listen(port, () => {
-    console.log("working on port 5000")
+    console.log(`working on port ${port}`)
 })

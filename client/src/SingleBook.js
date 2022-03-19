@@ -54,6 +54,7 @@ export default function SingleBook(props) {
     e.preventDefault()
     console.log("in the remove func!")
     window.location.href = `/api/book/removeFromFav/${props.id}`
+    props.handleOpenEvent("succesfuly removed from your favorites")
   }
     return (
       <div className='SingleBook'>

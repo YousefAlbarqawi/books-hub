@@ -1,4 +1,5 @@
 const express = require("express")
+const path = require("path")
 const session = require("express-session")
 const passport = require("passport")
 const LocalStrategy = require("passport-local")
@@ -235,6 +236,14 @@ app.use((err, req, res, next) => {
     res.status(status)
     res.redirect(`/error/Page?errorContent=${error}`)
 })
+
+if(process.env.NODE_ENV === "production") {
+    app.use(express.static(path.join(__dirname, "../client/build")))
+
+    app.get("/*", (req, res) => {
+        res.sendFile(path.join(__dirname,  "../client", "build", "index.html"))
+    })
+}
 
 const port = process.env.PORT || 5000;
 

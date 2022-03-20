@@ -9,12 +9,12 @@ export default function Register(props) {
       <div className='Login'>
         <div className="Login-container" id="Login-container">
           <div className="Login-form-container sign-in-container">
-            <form action="/api/register" method='post' onSubmit={() => props.handleOpenEvent("succesfuly registerd you")}>
+            <form action="/api/register" method='post' className="Login-form" onSubmit={() => props.handleOpenEvent("succesfuly registerd you")}>
               <h1>Register</h1>
               <input type="username" placeholder="Username" name="username" />
               <input type="email" placeholder="Email" name='email' />
               <input type="password" placeholder="Password" name='password' />
-              <a href="/">Register later?</a>
+              {window.innerWidth < 474 ? <a href="/login">Already have an account?</a> : <a href="/">register in later?</a>}
               <button className='Login-button'>Register</button>
             </form>
           </div>

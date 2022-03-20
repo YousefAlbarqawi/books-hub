@@ -10,11 +10,11 @@ export default function Login(props) {
       <div className='Login'>
         <div className="Login-container" id="Login-container">
           <div className="Login-form-container sign-in-container">
-            <form action="/api/login" method='post' >
+            <form action="/api/login" method='post' className="Login-form">
               <h1>Sign in</h1>
               <input type="username"  placeholder="Username" name="username" />
               <input type="password" placeholder="Password" name="password" />
-              <a href="/">Sign in later?</a>
+              {window.innerWidth < 474 ? <a href="/register">Dont have an account yet?</a> : <a href="/">Sign in later?</a>}
               <button className='Functional-button Login-button'>Sign In</button>
             </form>
           </div>
